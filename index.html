@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة أثر | مدرسة الموهوبين التقنية</title>
+    <meta name="theme-color" content="#f5f1e9">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
@@ -13,14 +17,15 @@
 
     <header class="top-header" id="main-navbar">
         <div class="header-container">
-            <div class="brand" onclick="goToPortalHome()">
+            <a class="brand" href="#portal-landing-page" onclick="goToPortalHome(); return false;" aria-label="منصة أثر — الرئيسية">
                 <div class="brand-logo">أثر</div>
                 <div class="brand-info">
                     <h1>منصة أثر الذكية</h1>
                     <span>مدرسة الموهوبين التقنية • نظام الهوية والانضباط</span>
                 </div>
-            </div>
+            </a>
             <div class="header-nav-btns">
+                <span class="header-caption">لكل طالبٍ هوية، ولكل إنجازٍ أثر.</span>
                 <button class="btn btn-glass" id="header-back-btn" style="display:none;" onclick="goToPortalHome()">الرئيسية</button>
             </div>
         </div>
@@ -32,32 +37,34 @@
         <section id="portal-landing-page" class="page-view active">
             <div class="hero-section">
                 <div class="school-chip">مدرسة الموهوبين التقنية</div>
-                <h2>مرحباً بك في منصة أثر</h2>
-                <p>حدد صفة الدخول للمتابعة</p>
+                <h2>مرحباً بك في <span>منصة أثر</span></h2>
+                <p>هويتك المدرسية، حضورك، وإنجازاتك في مكان واحد.<br>اختر بوابتك وابدأ رحلتك.</p>
             </div>
 
+            <div class="portal-section-label">بوابات المنصة</div>
             <div class="gateway-grid">
-                <div class="gateway-card admin-gateway" onclick="openAdminPortal()">
-                    <div class="gateway-icon">🛡️</div>
+                <a class="gateway-card admin-gateway" href="#admin-login-page" onclick="openAdminPortal(); return false;">
+                    <div class="gateway-card-header"><div class="gateway-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><span class="gateway-number" aria-hidden="true">01</span></div>
                     <h3>مشرف</h3>
                     <p>دخول الإدارة والمشرفين والمعلمين لإدارة التحضير والانضباط والإنجازات.</p>
-                    <span class="gateway-cta">الدخول كمشرف ←</span>
-                </div>
+                    <span class="gateway-cta">الدخول كمشرف<span class="gateway-arrow" aria-hidden="true">←</span></span>
+                </a>
 
-                <div class="gateway-card student-gateway" onclick="openStudentPortal()">
-                    <div class="gateway-icon">🎓</div>
+                <a class="gateway-card student-gateway" href="#student-page" onclick="openStudentPortal(); return false;">
+                    <div class="gateway-card-header"><div class="gateway-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7"/></svg></div><span class="gateway-number" aria-hidden="true">02</span></div>
                     <h3>طالب</h3>
                     <p>دخول الطالب للاطلاع على سجله الهجري والبطاقة الطلابية ورفع الطلبات.</p>
-                    <span class="gateway-cta">الدخول كطالب ←</span>
-                </div>
+                    <span class="gateway-cta">الدخول كطالب<span class="gateway-arrow" aria-hidden="true">←</span></span>
+                </a>
 
-                <div class="gateway-card honor-gateway" onclick="openVisitorPortal()">
-                    <div class="gateway-icon">🏫</div>
+                <a class="gateway-card honor-gateway" href="#visitor-page" onclick="openVisitorPortal(); return false;">
+                    <div class="gateway-card-header"><div class="gateway-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M2 21h20M9 21v-6h6v6M8 8h.01M16 8h.01M8 11h.01M16 11h.01"/></svg></div><span class="gateway-number" aria-hidden="true">03</span></div>
                     <h3>زائر</h3>
                     <p>بوابة أولياء الأمور وزوار المدرسة للاطلاع على التميز وأبرز الإنجازات.</p>
-                    <span class="gateway-cta">الدخول كزائر ←</span>
-                </div>
+                    <span class="gateway-cta">الدخول كزائر<span class="gateway-arrow" aria-hidden="true">←</span></span>
+                </a>
             </div>
+            <p class="portal-note">منصة الهوية المدرسية الذكية · مدرسة الموهوبين التقنية</p>
         </section>
 
         <!-- 2. بوابة الزائر (ولي أمر أو زائر للمدرسة + تسجيل الزيارة) -->
@@ -66,13 +73,13 @@
                 <h2>بوابة الزوار وأولياء الأمور</h2>
                 <p class="muted-text">هل أنت ولي أمر أم زائر للمدرسة؟</p>
                 <form onsubmit="enterVisitorArea(event)">
-                    <label>الصفة</label>
+                    <label for="visitor-role-select">الصفة</label>
                     <select id="visitor-role-select" required>
                         <option value="ولي أمر">ولي أمر</option>
                         <option value="زائر للمدرسة">زائر للمدرسة</option>
                     </select>
 
-                    <label>الاسم الكريم</label>
+                    <label for="visitor-name-input">الاسم الكريم</label>
                     <input type="text" id="visitor-name-input" required placeholder="أدخل الاسم">
 
                     <button type="submit" class="btn btn-primary full-width">متابعة الدخول</button>
@@ -126,7 +133,7 @@
                 <h2>بوابة الطالب — تسجيل الدخول</h2>
                 <p class="muted-text">أدخل الرقم المدرسي الخاص بك للدخول إلى ملفك الشخصي</p>
                 <div class="search-bar-row">
-                    <input type="text" id="student-search-input" placeholder="أدخل الرقم المدرسي (مثال: STU-101)" onkeydown="if(event.key==='Enter') handleStudentSearch()">
+                    <input type="text" id="student-search-input" aria-label="الرقم المدرسي" placeholder="أدخل الرقم المدرسي (مثال: STU-101)" onkeydown="if(event.key==='Enter') handleStudentSearch()">
                     <button type="button" class="btn btn-primary" onclick="handleStudentSearch()">دخول الحساب</button>
                 </div>
             </div>
@@ -199,9 +206,9 @@
                         <h3>رفع طلب توثيق إنجاز</h3>
                         <form onsubmit="submitStudentRequest(event, 'ACHIEVEMENT')">
                             <input type="text" id="req-ach-title" required placeholder="عنوان الإنجاز">
-                            <label>تاريخ الإنجاز</label>
+                            <label for="req-ach-date">تاريخ الإنجاز</label>
                             <input type="date" id="req-ach-date" min="2025-01-01" required>
-                            <label>إرفاق ملف الإثبات (ضروري)</label>
+                            <label for="req-ach-file">إرفاق ملف الإثبات (ضروري)</label>
                             <input type="file" id="req-ach-file" accept="image/*,.pdf" required>
                             <button type="submit" class="btn btn-success full-width">إرسال الطلب</button>
                         </form>
@@ -211,9 +218,9 @@
                         <h3>رفع عذر غياب</h3>
                         <form onsubmit="submitStudentRequest(event, 'EXCUSE')">
                             <input type="text" id="req-excuse-reason" required placeholder="سبب الغياب">
-                            <label>تاريخ الغياب</label>
+                            <label for="req-excuse-date">تاريخ الغياب</label>
                             <input type="date" id="req-excuse-date" min="2025-01-01" required>
-                            <label>إرفاق ملف العذر (ضروري)</label>
+                            <label for="req-excuse-file">إرفاق ملف العذر (ضروري)</label>
                             <input type="file" id="req-excuse-file" accept="image/*,.pdf" required>
                             <button type="submit" class="btn btn-primary full-width">رفع العذر</button>
                         </form>
@@ -244,10 +251,10 @@
                 <h2>دخول المشرف</h2>
                 <p class="muted-text">أدخل اسم المشرف والرقم السري</p>
                 <form onsubmit="verifyAdminLogin(event)">
-                    <label>اسم المشرف</label>
+                    <label for="admin-name-input">اسم المشرف</label>
                     <input type="text" id="admin-name-input" required placeholder="أدخل اسم المشرف">
                     
-                    <label>الرقم السري</label>
+                    <label for="admin-password-input">الرقم السري</label>
                     <input type="password" id="admin-password-input" required placeholder="••••••••">
                     
                     <button type="submit" class="btn btn-primary full-width">دخول</button>
@@ -284,7 +291,7 @@
                 <div id="reader" class="camera-viewport"></div>
 
                 <div class="laser-input-group">
-                    <input type="text" id="manual-id-input" autocomplete="off"
+                    <input type="text" id="manual-id-input" aria-label="مسح البطاقة أو إدخال رقم الطالب" autocomplete="off"
                            placeholder="مرّر البطاقة الطلابية هنا أو اكتب رقم الطالب واضغط Enter..."
                            onkeydown="if(event.key==='Enter'){ event.preventDefault(); handleAdminScan(); }">
                     <button type="button" class="btn btn-primary" onclick="handleAdminScan()">تسجيل حضور</button>
@@ -317,15 +324,15 @@
                 <div class="panel-card" id="sec-add-student">
                     <h3>تسجيل طالب جديد</h3>
                     <form onsubmit="addNewStudent(event)">
-                        <label>الرقم المدرسي للطالب (ID)</label>
+                        <label for="new-id">الرقم المدرسي للطالب (ID)</label>
                         <input type="text" id="new-id" required placeholder="مثال: STU-101">
                         
-                        <label>اسم الطالب الرباعي</label>
+                        <label for="new-name">اسم الطالب الرباعي</label>
                         <input type="text" id="new-name" required placeholder="أدخل اسم الطالب كاملاً">
                         
                         <div class="two-cols">
                             <div>
-                                <label>الصف الدراسي</label>
+                                <label for="new-grade">الصف الدراسي</label>
                                 <select id="new-grade" required>
                                     <option value="">-- اختر الصف --</option>
                                     <option value="الأول ثانوي">الأول ثانوي</option>
@@ -334,7 +341,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label>الفصل</label>
+                                <label for="new-classroom">الفصل</label>
                                 <select id="new-classroom" required>
                                     <option value="">-- اختر الفصل --</option>
                                     <option value="1">فصل 1</option>
@@ -351,13 +358,13 @@
                 <div class="panel-card" id="sec-add-achievement">
                     <h3>توثيق إنجاز لطالب</h3>
                     <form onsubmit="addAchievement(event)">
-                        <label>اختر الطالب</label>
+                        <label for="select-student">اختر الطالب</label>
                         <select id="select-student" required></select>
                         
-                        <label>عنوان الإنجاز</label>
+                        <label for="ach-title">عنوان الإنجاز</label>
                         <input type="text" id="ach-title" required placeholder="أدخل عنوان الإنجاز">
                         
-                        <label>تاريخ الإنجاز</label>
+                        <label for="ach-date">تاريخ الإنجاز</label>
                         <input type="date" id="ach-date" min="2025-01-01" required>
                         
                         <button type="submit" class="btn btn-success full-width">إضافة الإنجاز</button>
@@ -418,7 +425,7 @@
                         <h3>التحكم في محتوى صفحة الزائر وسجل الزوار</h3>
                         <p class="muted-text" style="margin-bottom:0;">حدد ما يراه الزائر واطلع على سجل الزوار وأولياء الأمور</p>
                     </div>
-                    <label class="demo-switch" style="background:#e0f2fe; border-color:#bae6fd; color:var(--navy-dark);">
+                    <label class="demo-switch visitor-visibility-toggle">
                         <input type="checkbox" id="toggle-visitor-honor" checked onchange="saveVisitorSettings()">
                         <span>عرض لوحة الطلاب المتميزين في الحضور للزائر</span>
                     </label>
@@ -524,12 +531,12 @@
             <h3>تعديل بيانات الطالب وسجل التحضير</h3>
             <form onsubmit="saveEditedStudent(event)">
                 <input type="hidden" id="edit-stu-id">
-                <label>اسم الطالب</label>
+                <label for="edit-stu-name">اسم الطالب</label>
                 <input type="text" id="edit-stu-name" required>
 
                 <div class="two-cols">
                     <div>
-                        <label>الصف الدراسي</label>
+                        <label for="edit-stu-grade">الصف الدراسي</label>
                         <select id="edit-stu-grade" required>
                             <option value="الأول ثانوي">الأول ثانوي</option>
                             <option value="الثاني ثانوي">الثاني ثانوي</option>
@@ -537,7 +544,7 @@
                         </select>
                     </div>
                     <div>
-                        <label>الفصل</label>
+                        <label for="edit-stu-classroom">الفصل</label>
                         <select id="edit-stu-classroom" required>
                             <option value="1">فصل 1</option>
                             <option value="2">فصل 2</option>
@@ -548,20 +555,20 @@
 
                 <div class="three-cols">
                     <div>
-                        <label>أيام الحضور</label>
+                        <label for="edit-stu-present">أيام الحضور</label>
                         <input type="number" id="edit-stu-present" min="0" required>
                     </div>
                     <div>
-                        <label>غياب بعذر</label>
+                        <label for="edit-stu-excused">غياب بعذر</label>
                         <input type="number" id="edit-stu-excused" min="0" required>
                     </div>
                     <div>
-                        <label>غياب بدون عذر</label>
+                        <label for="edit-stu-unexcused">غياب بدون عذر</label>
                         <input type="number" id="edit-stu-unexcused" min="0" required>
                     </div>
                 </div>
 
-                <label>سبب التعديل</label>
+                <label for="edit-stu-note">سبب التعديل</label>
                 <input type="text" id="edit-stu-note" placeholder="مثال: تصحيح خطأ تحضير">
 
                 <div style="display:flex; gap:0.6rem; margin-top:0.5rem;">
